@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY MIMI</title>
+<style>
+  body, html {
+    margin: 0;
+    height: 100%;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+
+  .night {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+
+
+  .stars, .stars2, .stars3 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle linear infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+
+  .small  { width:1px; height:1px; animation-duration:3s; }
+  .medium { width:2px; height:2px; animation-duration:4s; }
+  .large  { width:3px; height:3px; animation-duration:5s; }
+
+
+  .constellation {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+  }
+
+
+  .night:hover .constellation,
+  .night.active .constellation {
+    opacity: 1;
+  }
+
+  .letter-path {
+    fill: none;
+    stroke: #ffd700;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 4s ease-out forwards;
+    filter: drop-shadow(0 0 12px #ffd700);
+  }
+
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #ffd700;
+    border-radius: 50%;
+    box-shadow: 0 0 18px 6px #ffd700;
+    opacity: 0;
+    animation: appear 1s forwards, pulse 2.5s infinite alternate 1s;
+  }
+
+  @keyframes appear { to { opacity: 1; } }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.6); } }
+
+  .title {
+    position: absolute;
+    top: 66%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ffd700;
+    font: bold 5.5rem/1 Georgia, serif;
+    letter-spacing: 18px;
+    text-shadow: 0 0 35px #ffd700;
+    opacity: 0;
+    animation: fadeIn 2s forwards 4s;
+  }
+
+  @keyframes fadeIn { to { opacity: 0.9; } }
+
+ 
+  .heart {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 90px;
+    height: 80px;
+    transform: translateX(-50%);
+    opacity: 0;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 50px;
+    height: 80px;
+    background: #ff69b4;
+    border-radius: 50px 50px 0 0;
+    box-shadow: 0 0 35px #ff69b4;
+  }
+
+  .heart::before {
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+  }
+
+  .heart::after {
+    left: -50px;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+  }
+
+  .night:hover .heart,
+  .night.active .heart {
+    animation: heartBeat 3s ease-out forwards 4.8s, float 5s infinite ease-in-out 5.8s;
+  }
+
+  @keyframes heartBeat {
+    0%   { opacity:0; transform:translateX(-50%) scale(0); }
+    70%  { opacity:1; transform:translateX(-50%) scale(1.2); }
+    100% { opacity:1; transform:translateX(-50%) scale(1); }
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%     { transform: translateX(-50%) translateY(-25px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="night" id="sky">
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+
+  <div class="constellation">
+    <svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+      <path class="letter-path" d="M80,400 L80,250 L140,350 L200,250 L200,400" style="animation-delay:0.3s"/>
+      <path class="letter-path" d="M260,400 L320,250 L380,400" style="animation-delay:0.6s"/>
+      <path class="letter-path" d="M280,340 L360,340" style="animation-delay:0.8s"/>
+      <path class="letter-path" d="M440,250 L480,400 L520,330 L560,400 L600,250" style="animation-delay:0.9s"/>
+      <path class="letter-path" d="M660,400 L720,250 L780,400" style="animation-delay:1.2s"/>
+      <path class="letter-path" d="M680,340 L760,340" style="animation-delay:1.4s"/>
+      <path class="letter-path" d="M840,250 L840,400 L940,400 Q1020,400 1020,325 Q1020,250 940,250 Z" style="animation-delay:1.5s"/>
+      <path class="letter-path" d="M1080,400 L1140,250 L1200,400" style="animation-delay:1.8s"/>
+      <path class="letter-path" d="M1100,340 L1180,340" style="animation-delay:2s"/>
+    </svg>
+
+
+
+    
+    <div class="heart"></div>
+  </div>
+</div>
+
+<script>
+
+function createStars(container, count, size) {
+  for (let i = 0; i < count; i++) {
+    const star = document.createElement('div');
+    star.className = `star ${size}`;
+    star.style.top = Math.random() * 100 + '%';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 5 + 's';
+    container.appendChild(star);
+  }
+}
+
+createStars(document.querySelector('.stars'),  200, 'small');
+createStars(document.querySelector('.stars2'), 120, 'medium');
+createStars(document.querySelector('.stars3'),  60, 'large');
+
+
+setTimeout(() => {
+  document.getElementById('sky').classList.add('active');
+}, 3000);
+</script>
+
+</body>
+</html>
